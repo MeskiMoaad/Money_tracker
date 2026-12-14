@@ -1,5 +1,5 @@
 
--- 1. Create the categories table
+-- 1 Create the categories table
 CREATE TABLE categories (
     id SERIAL PRIMARY KEY,
     name TEXT NOT NULL,
@@ -9,7 +9,7 @@ CREATE TABLE categories (
     CONSTRAINT chk_description CHECK (LENGTH(TRIM(description)) > 0)
 );
 
--- 2. Create the transactions table
+-- 2 Create the transactions table
 CREATE TABLE transactions (
     id SERIAL PRIMARY KEY,
     amount NUMERIC(10,2) NOT NULL CHECK (amount > 0),
@@ -19,7 +19,7 @@ CREATE TABLE transactions (
     category_id INT NOT NULL REFERENCES categories(id)
 );
 
--- 3. Insert categories
+-- 3 Insert categories
 INSERT INTO categories (name, description)
 VALUES
 ('Food', 'Food and groceries'),
@@ -33,17 +33,17 @@ INSERT INTO categories (name, description)
 VALUES
 ('Sport', 'Football club bills');
 
--- 5. Insert the monthly salary transaction
+--5. Insert the monthly salary transaction
 INSERT INTO transactions (amount, description, type, category_id)
 VALUES
 ('3000', 'Monthly salary', 'income', 3);
 
--- 6. Insert a grocery shopping transaction
+-- 6 Insert a grocery shopping transaction
 INSERT INTO transactions (amount, description, type, category_id)
 VALUES
 ('150', 'Grocery shopping', 'expense', '1');
 
--- 7. Insert transactions
+-- 7 Insert transactions
 INSERT INTO transactions(amount, description, type, category_id)
 VALUES
 (120, 'Grocery shopping', 'expense', 1),
@@ -77,3 +77,52 @@ VALUES
 (90, 'Football training fee', 'expense', 6),
 (110, 'Clothing purchase', 'expense', 5),
 (300, 'Extra freelance work', 'income', 3);
+
+---Update the transactions date
+UPDATE transactions SET transaction_date = '2026-08-13' WHERE id = 1;
+UPDATE transactions SET transaction_date = '2026-08-18' WHERE id = 2;
+UPDATE transactions SET transaction_date = '2026-08-25' WHERE id = 3;
+
+-- update the amount
+UPDATE transactions 
+SET amount = 180  WHERE id = 2;
+
+-- delete
+DELETE FROM transactions
+WHERE id = 17;
+
+--8 Display the transactions;
+SELECT * FROM transactions;
+
+SELECT * FROM transactions
+ WHERE TYPE = 'income';
+
+SELECT * FROM transactions
+ WHERE TYPE = 'expense';
+
+SELECT * FROM transactions
+WHERE AMOUNT > 500;
+
+SELECT * FROM transactions
+WHERE transaction_date BETWEEN
+'2026-12-01'
+AND
+'2026-12-14 23:59:59';
+
+SELECT * FROM transactions
+WHERE category_id = 3;
+
+SELECT * FROM transactions
+WHERE description LIKE '%subscription%';
+
+SELECT * FROM transactions
+WHERE amount = 150
+OR transaction_date = '2026-12-14 15:22:53.841245';
+
+SELECT * FROM transactions
+ORDER BY amount DESC 
+LIMIT 5;
+
+SELECT * FROM transactions
+ORDER BY transaction_date DESC LIMIT 5;
+
