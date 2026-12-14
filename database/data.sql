@@ -1,0 +1,79 @@
+
+-- 1. Create the categories table
+CREATE TABLE categories (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    description TEXT NOT NULL,
+    CONSTRAINT categories_name_unique UNIQUE (name),
+    CONSTRAINT chk_name CHECK (LENGTH(TRIM(name)) > 0),
+    CONSTRAINT chk_description CHECK (LENGTH(TRIM(description)) > 0)
+);
+
+-- 2. Create the transactions table
+CREATE TABLE transactions (
+    id SERIAL PRIMARY KEY,
+    amount NUMERIC(10,2) NOT NULL CHECK (amount > 0),
+    description TEXT NOT NULL CHECK (LENGTH(TRIM(description)) > 0),
+    type TEXT NOT NULL CHECK (type IN ('income', 'expense')),
+    transaction_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    category_id INT NOT NULL REFERENCES categories(id)
+);
+
+-- 3. Insert categories
+INSERT INTO categories (name, description)
+VALUES
+('Food', 'Food and groceries'),
+('Transport', 'Transport expenses'),
+('Salary', 'Monthly salary'),
+('Health', 'Medical expenses'),
+('Entertainment', 'Netflix, Spotify and HBO subscriptions');
+
+-- 4. Insert the Sport category
+INSERT INTO categories (name, description)
+VALUES
+('Sport', 'Football club bills');
+
+-- 5. Insert the monthly salary transaction
+INSERT INTO transactions (amount, description, type, category_id)
+VALUES
+('3000', 'Monthly salary', 'income', 3);
+
+-- 6. Insert a grocery shopping transaction
+INSERT INTO transactions (amount, description, type, category_id)
+VALUES
+('150', 'Grocery shopping', 'expense', '1');
+
+-- 7. Insert transactions
+INSERT INTO transactions(amount, description, type, category_id)
+VALUES
+(120, 'Grocery shopping', 'expense', 1),
+(45, 'Lunch at restaurant', 'expense', 1),
+(80, 'Weekly groceries', 'expense', 1),
+(25, 'Coffee and snacks', 'expense', 1),
+(15, 'Bus ticket', 'expense', 2),
+(100, 'Fuel', 'expense', 2),
+(30, 'Taxi ride', 'expense', 2),
+(500, 'Freelance project', 'income', 3),
+(750, 'Part-time work', 'income', 3),
+(150, 'Doctor appointment', 'expense', 4),
+(60, 'Pharmacy', 'expense', 4),
+(65, 'Netflix subscription', 'expense', 5),
+(35, 'Spotify subscription', 'expense', 5),
+(80, 'Cinema ticket', 'expense', 5),
+(200, 'Football club membership', 'expense', 6),
+(120, 'Football equipment', 'expense', 6),
+(50, 'Sports event ticket', 'expense', 6),
+(250, 'Freelance payment', 'income', 3),
+(90, 'Restaurant dinner', 'expense', 1),
+(40, 'Transport card recharge', 'expense', 2);
+
+INSERT INTO transactions (amount, description, type, category_id)
+VALUES
+('802', 'Apple TV subscription', 'expense', '5'),
+(180, 'Monthly internet bill', 'expense', 2),
+(70, 'Breakfast', 'expense', 1),
+(400, 'Freelance website project', 'income', 3),
+(55, 'Medicine purchase', 'expense', 4),
+(90, 'Football training fee', 'expense', 6),
+(110, 'Clothing purchase', 'expense', 5),
+(300, 'Extra freelance work', 'income', 3);
