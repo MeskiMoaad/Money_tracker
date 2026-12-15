@@ -1,4 +1,7 @@
 
+--Create database
+CREATE DATABASE money_tracker;
+
 -- 1 Create the categories table
 CREATE TABLE categories (
     id SERIAL PRIMARY KEY,
@@ -18,6 +21,9 @@ CREATE TABLE transactions (
     transaction_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     category_id INT NOT NULL REFERENCES categories(id)
 );
+-- Modify a table;
+ALTER TABLE categories
+RENAME COLUMN categories to categorie;
 
 -- 3 Insert categories
 INSERT INTO categories (name, description)
