@@ -126,3 +126,39 @@ LIMIT 5;
 SELECT * FROM transactions
 ORDER BY transaction_date DESC LIMIT 5;
 
+-- STATISTICS
+SELECT SUM(amount) AS total FROM transactions 
+WHERE type = 'income';
+
+SELECT SUM(amount) AS total FROM transactions
+WHERE type = 'expense';
+
+SELECT
+(SELECT SUM(amount) FROM transactions WHERE type = 'income') -
+(SELECT SUM(amount) FROM transactions WHERE type = 'expense') AS current_balance;
+
+
+SELECT COUNT(id) AS number_of_transactions
+FROM transactions;
+
+SELECT AVG(amount) AS average_expense
+FROM transactions
+WHERE type = 'expense';
+
+SELECT MAX(amount) AS max_expense
+FROM transactions
+WHERE type = 'expense';
+
+SELECT MIN(amount) AS min_expense
+FROM transactions
+WHERE type = 'expense';
+
+SELECT SUM(amount) AS total
+FROM transactions
+WHERE type = 'income'
+AND transaction_date = '2026-08-13';
+
+SELECT SUM(amount) AS total
+FROM transactions
+WHERE type = 'expense'
+AND transaction_date = '2026-08-13';
