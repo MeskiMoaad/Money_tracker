@@ -23,7 +23,7 @@ CREATE TABLE transactions (
 );
 -- Modify a table;
 ALTER TABLE categories
-RENAME COLUMN categories to categorie;
+RENAME COLUMN categories to categories_table;
 
 -- 3 Insert categories
 INSERT INTO categories (name, description)
@@ -168,3 +168,22 @@ SELECT SUM(amount) AS total
 FROM transactions
 WHERE type = 'expense'
 AND transaction_date = '2026-08-13';
+--bonus  
+SELECT t.amount, t.description, t.type, t.transactions, c.name
+FROM categories AS c
+JOIN transactions AS t ON c.id = t.category_id;
+
+SELECT t.amount,t.description, t.type, t.transactions, c.name
+FROM categories AS c
+LEFT JOIN transactions AS t ON t.category_id = c.id;
+
+ SELECT c.name, SUM(t.amount) as total from categories as c
+JOIN transactions as t on t.category_id = c.id
+where type = 'income' 
+group by c.name;
+
+select c.name, SUM(t.amount)
+from categories as c
+join transactions as t on c.id = category_id 
+where type='expense' AND amount > 1000
+group by c.name;
