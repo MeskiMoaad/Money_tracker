@@ -187,3 +187,11 @@ from categories as c
 join transactions as t on c.id = category_id 
 where type='expense' AND amount > 1000
 group by c.name;
+
+SELECT date_trunc('month', transaction_date), sum(amount) as total
+from categories as c 
+join transactions as t on c.id = category_id
+where type = 'expense'
+group by 1 
+order by total desc
+limit 1;
