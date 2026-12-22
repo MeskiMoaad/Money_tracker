@@ -2,8 +2,8 @@
 .env
 .env.*
 
-# Local database configuration
-/config/db.php
+# Allow example environment file
+!.env.example
 
 # Dependencies
 /vendor/
