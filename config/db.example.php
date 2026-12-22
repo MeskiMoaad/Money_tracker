@@ -5,7 +5,7 @@ $host = '127.0.0.1';
 $port = '5432';
 $db = 'money_tracker';
 $user = 'postgres';
-$pass = 'again';
+$pass = 'Your_password';
 
 $dsn = "pgsql:host=$host;port=$port;dbname=$db;";
 

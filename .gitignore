@@ -2,6 +2,9 @@
 .env
 .env.*
 
+# Local database configuration
+/config/db.php
+
 # Dependencies
 /vendor/
 
