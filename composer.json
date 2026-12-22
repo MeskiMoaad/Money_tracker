@@ -1,5 +1,9 @@
 {
+    "name": "moad/money-tracker",
+    "description": "Personal finance management application built with PHP and PostgreSQL",
+    "type": "project",
+    "license": "proprietary",
     "require": {
-        "vlucas/phpdotenv": "^5.8"
+        "vlucas/phpdotenv": "^5.6"
     }
 }
