@@ -268,8 +268,8 @@ $incomes_nb = $incomes_query->fetchAll(PDO::FETCH_ASSOC);
                             </td>
 
                             <td>
-                                <a href="#">Modifier</a>
-                                <a href="#">Supprimer</a>
+                                <a href="income_edit.php?id=<?= $income['id'] ?>">Modifier</a>
+                                <a href="income_delete.php?id=<?= $income['id'] ?>">Supprimer</a>
                             </td>
 
                         </tr>
