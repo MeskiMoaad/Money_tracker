@@ -1,41 +1,3 @@
-
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription - Smart Wallet</title>
-</head>
-<body>
-
-    <h1>Créer un compte</h1>
-
-    <form action="register.php" method="POST">
-
-        <label for="name">Nom complet :</label>
-        <input type="text" id="name" name="name" required>
-
-        <br><br>
-
-        <label for="email">Adresse email :</label>
-        <input type="email" id="email" name="email" required>
-
-        <br><br>
-
-        <label for="password">Mot de passe :</label>
-        <input type="password" id="password" name="password" required minlength="8">
-
-        <br><br>
-
-        <button type="submit">S'inscrire</button>
-
-    </form>
-
-    <p>Déjà un compte ? <a href="login.php">Se connecter</a></p>
-
-</body>
-</html>
-
 <?php
 session_start();
 require __DIR__ . '/config/db.php';
@@ -87,7 +49,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
 
             header('Location: login.php');
+            exit;
             
         }
     }
 }
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - Smart Wallet</title>
+</head>
+<body>
+
+    <h1>Créer un compte</h1>
+
+    <form action="register.php" method="POST">
+
+        <label for="name">Nom complet :</label>
+        <input type="text" id="name" name="name" required>
+
+        <br><br>
+
+        <label for="email">Adresse email :</label>
+        <input type="email" id="email" name="email" required>
+
+        <br><br>
+
+        <label for="password">Mot de passe :</label>
+        <input type="password" id="password" name="password" required minlength="8">
+
+        <br><br>
+
+        <button type="submit">S'inscrire</button>
+
+    </form>
+
+    <p>Déjà un compte ? <a href="login.php">Se connecter</a></p>
+
+</body>
+</html>
